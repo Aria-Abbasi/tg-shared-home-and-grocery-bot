@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-shared-home-and-grocery-bot"
+version = "1.0.0"
+description = "Telegram bot for a shared household shopping checklist, pantry inventory, barcode intake, and daily expiry alerts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aria Abbasi", email = "89128045+Aria-Abbasi@users.noreply.github.com" }]
+keywords = ["telegram", "aiogram", "grocery", "pantry", "inventory", "sqlite", "apscheduler"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Framework :: AsyncIO",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Home Automation",
+]
+dependencies = [
+  "aiogram>=3.15,<4",
+  "aiosqlite>=0.20,<1",
+  "apscheduler>=3.10,<4",
+  "httpx>=0.27,<1",
+  "pydantic>=2.6,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+  "pytest-asyncio>=0.23,<2",
+  "ruff>=0.6,<1",
+]
+vision = [
+  "pillow>=10.0,<12",
+  "pyzbar>=0.1.9,<1",
+]
+
+[project.scripts]
+pantry-bot = "main:main"
+
+[project.urls]
+Homepage = "https://github.com/Aria-Abbasi/tg-shared-home-and-grocery-bot"
+Source = "https://github.com/Aria-Abbasi/tg-shared-home-and-grocery-bot"
+
+[tool.setuptools]
+py-modules = ["config", "logging_setup", "main", "time_utils"]
+
+[tool.setuptools.packages.find]
+include = ["bot*", "db*", "nlp*", "scheduler*", "services*", "vision*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
